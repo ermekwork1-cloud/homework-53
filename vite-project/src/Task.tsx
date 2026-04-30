@@ -1,15 +1,16 @@
-import React from 'react';
+import {type  MouseEventHandler} from 'react';
 
 interface TaskProps {
     text: string;
+    removeClick:MouseEventHandler;
 }
 
-const Task = ({text}:TaskProps) => {
+const Task = ({text, removeClick,}:TaskProps) => {
     return (
         <div>
             <div className={'divTask'}>
                 <p>{text}</p>
-                <button className={'btnDelete'}>Удалить</button>
+                <button className={'btnDelete'} onClick={removeClick}>Удалить</button>
             </div>
         </div>
     );
